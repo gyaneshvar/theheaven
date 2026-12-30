@@ -1,3 +1,5 @@
+import { photo } from '../photo.js'
+
 const EVENTS = [
   { title: 'Weddings', hindi: 'शादी', desc: 'Wedding functions on the open lawn and in the indoor hall.' },
   { title: 'Engagements', hindi: 'सगाई', desc: 'Ring ceremony and sagai functions with both families.' },
@@ -12,14 +14,14 @@ const PHOTO_COLUMNS = [
     span: 'md:col-span-7',
     photos: [
       {
-        src: '/resources/4.webp',
+        name: '4',
         alt: 'Large trees wrapped and hung with warm string lights at night',
         title: 'Tent, lights and generator',
         desc: 'Arranged for your function at an extra charge.',
         frame: 'aspect-4/3',
       },
       {
-        src: '/resources/5.webp',
+        name: '5',
         alt: 'Long row of buffet counters under blue and cream drapes with chandeliers',
         title: 'Catering',
         desc: 'Food for your function, with the menu decided with you.',
@@ -31,14 +33,14 @@ const PHOTO_COLUMNS = [
     span: 'md:col-span-5',
     photos: [
       {
-        src: '/resources/11.webp',
+        name: '11',
         alt: 'Rows of red chairs and two sofas set out on the grass at night',
         title: 'Open lawn',
         desc: 'An open-air lawn for ceremonies and dining.',
         frame: 'aspect-3/4',
       },
       {
-        src: '/resources/6.webp',
+        name: '6',
         alt: 'Entrance lined with white drapes, flower borders and chandeliers',
         title: 'Gate and flower decoration',
         desc: 'Arranged for your function at an extra charge.',
@@ -87,9 +89,9 @@ export default function Services() {
           <div className="grid md:grid-cols-12 gap-8 md:gap-6 items-start">
             {PHOTO_COLUMNS.map(({ span, photos }) => (
               <div key={span} className={`${span} space-y-8`}>
-                {photos.map(({ src, alt, title, desc, frame }) => (
-                  <figure key={src}>
-                    <img src={src} alt={alt} loading="lazy" decoding="async" className={`w-full object-cover rounded ${frame}`} />
+                {photos.map(({ name, alt, title, desc, frame }) => (
+                  <figure key={name}>
+                    <img {...photo(name)} sizes="(min-width: 768px) 58vw, 100vw" alt={alt} loading="lazy" decoding="async" className={`w-full object-cover rounded ${frame}`} />
                     <figcaption className="mt-3">
                       <h3 className="text-xl">{title}</h3>
                       <p>{desc}</p>

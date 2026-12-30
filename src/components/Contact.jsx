@@ -32,7 +32,7 @@ function Person({ role, name, tel, phone, children }) {
   )
 }
 
-const inputCls = 'w-full px-3.5 py-2.5 border border-ink/50 rounded text-base text-ink bg-ivory focus:border-ink'
+const inputCls = 'w-full px-3.5 py-2.5 border border-ink/50 rounded text-base text-ink bg-ivory placeholder:text-ink/70 focus:border-ink'
 const labelCls = 'block font-semibold mb-1'
 
 export default function Contact() {
@@ -86,9 +86,10 @@ export default function Contact() {
 
             <Person role="Owner" name="Ram Singh" tel={OWNER_TEL} phone={OWNER_PHONE}>
               <img
-                src="/resources/owner.png"
+                src="/resources/owner.webp"
                 alt="Ram Singh — Owner"
                 width={64} height={64}
+                loading="lazy"
                 className="w-16 h-16 rounded object-cover shrink-0"
               />
             </Person>
@@ -101,7 +102,7 @@ export default function Contact() {
             </InfoRow>
 
             <InfoRow label="Email">
-              <a href={`mailto:${EMAIL}`} className="inline-block py-1 underline underline-offset-4 decoration-ivory/50 hover:text-marigold transition-colors">
+              <a href={`mailto:${EMAIL}`} className="inline-block py-2 underline underline-offset-4 decoration-ivory/50 hover:text-marigold transition-colors">
                 {EMAIL}
               </a>
             </InfoRow>
@@ -189,14 +190,24 @@ export default function Contact() {
               </form>
             </div>
 
-            <iframe
-              src="https://maps.google.com/maps?q=9XPC%2B6P+Varanasi,+Uttar+Pradesh&output=embed&z=17"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="The Heaven Banquet Lawn — Varanasi"
-              className="w-full h-[300px] border-0 rounded block"
-            />
+            <div>
+              <iframe
+                src="https://maps.google.com/maps?q=25.385217,82.972107&output=embed&z=16"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Map showing The Heaven Banquet Lawn, Chandmari Chauraha, Varanasi"
+                className="w-full h-[300px] border-0 rounded block"
+              />
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=25.385217,82.972107"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-2 py-2.5 font-semibold underline underline-offset-4 decoration-2 decoration-marigold hover:text-marigold transition-colors"
+              >
+                Get directions
+              </a>
+            </div>
           </div>
         </div>
       </div>

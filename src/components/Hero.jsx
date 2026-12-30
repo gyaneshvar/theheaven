@@ -1,4 +1,5 @@
 import { OWNER_TEL, WA_URL } from '../contact.js'
+import { photo } from '../photo.js'
 
 export default function Hero() {
   return (
@@ -6,7 +7,9 @@ export default function Hero() {
       <section id="home" className="relative overflow-hidden bg-night text-ivory lg:min-h-[max(620px,calc(100svh-6rem))] lg:flex lg:items-center">
         <div className="relative h-[38svh] min-h-[280px] md:h-[52svh] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[62%]">
           <img
-            src="/resources/home.webp"
+            {...photo('home')}
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            fetchPriority="high"
             alt="Lit wedding stage under a red canopy, with rows of red and gold chairs"
             className="w-full h-full object-cover"
           />

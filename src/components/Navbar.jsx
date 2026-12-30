@@ -4,6 +4,7 @@ import Logo from './Logo.jsx'
 
 const NAV_LINKS = [
   { label: 'Home',     href: '#home' },
+  { label: 'About',    href: '#about' },
   { label: 'Gallery',  href: '#gallery' },
   { label: 'Services', href: '#services' },
   { label: 'Contact',  href: '#contact' },
@@ -31,14 +32,14 @@ export default function Navbar() {
     >
       <div className="flex items-center justify-between w-full max-w-[1300px] mx-auto">
         <a href="#home" className="flex items-center gap-3" aria-label="The Heaven Banquet Lawn home">
-          <Logo alt="The Heaven logo" />
+          <Logo alt="" />
           <div className="flex flex-col leading-tight">
             <span className="font-display font-bold text-lg">The Heaven</span>
             <span className="text-sm text-ivory/85">Banquet Lawn</span>
           </div>
         </a>
 
-        <ul className="hidden md:flex items-center gap-8" role="list">
+        <ul className="hidden md:flex items-center gap-5 lg:gap-8" role="list">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={href}>
               <a
@@ -60,7 +61,7 @@ export default function Navbar() {
         </ul>
 
         <button
-          className="md:hidden flex flex-col gap-[5px] p-2 z-10"
+          className="md:hidden flex flex-col items-center justify-center gap-[5px] w-11 h-11 -mr-2 z-10"
           onClick={() => setMenuOpen(v => !v)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}

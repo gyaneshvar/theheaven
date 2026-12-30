@@ -1,3 +1,5 @@
+import { photo } from '../photo.js'
+
 const FACTS = [
   'There is room for 500+ guests.',
   'We have 10+ years of experience and have hosted 1000+ events.',
@@ -26,7 +28,8 @@ export default function About() {
         </div>
 
         <img
-          src="/resources/10.webp"
+          {...photo('10')}
+          sizes="(min-width: 1024px) 620px, 100vw"
           alt="Guests at lit food counters on the lawn, under pink drapes and hanging decorations"
           loading="lazy"
           decoding="async"
