@@ -58,7 +58,7 @@ export default function Hero() {
     imgRef.current.decode().then(() => setPhotoLoaded(true), () => {})
   }, [])
 
-  // Pin only where the photo and heading fit above the contact bar, or the whole hero on desktop
+  // Pin only where the photo and heading fit above the contact bar, or the whole hero where there is no bar
   useLayoutEffect(() => {
     if (reduceMotion) return
     const measure = () => {
@@ -66,7 +66,7 @@ export default function Hero() {
       const desktop = window.matchMedia('(min-width: 64rem)').matches
       const viewport = document.documentElement.clientHeight
       const bar = document.querySelector('nav[aria-label="Call or WhatsApp"]').offsetHeight
-      const bottom = desktop
+      const bottom = bar === 0
         ? hero.offsetHeight
         : headingRef.current.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 8
       const pin = bottom <= viewport - bar
