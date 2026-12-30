@@ -1,9 +1,5 @@
-import { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
-
-const WA_NUM = '919651370469'
-const WA_MSG = encodeURIComponent('Hello, I would like to enquire about booking the venue.')
-const WA_URL = `https://wa.me/${WA_NUM}?text=${WA_MSG}`
+import { useState } from 'react'
+import { OWNER_TEL, OWNER_PHONE, MANAGER_TEL, MANAGER_PHONE, EMAIL, WA_URL } from '../contact.js'
 
 function WhatsAppIcon() {
   return (
@@ -13,24 +9,33 @@ function WhatsAppIcon() {
   )
 }
 
-function InfoRow({ icon, label, children }) {
+function InfoRow({ label, children }) {
   return (
-    <div className="flex items-start gap-3.5 mb-5">
-      <span className="text-sm flex-shrink-0 w-7 h-7 rounded-full bg-gold/15 text-gold-dark grid place-items-center mt-0.5" aria-hidden="true">{icon}</span>
-      <div>
-        <strong className="block text-[0.68rem] tracking-[2px] uppercase text-gold-dark mb-0.5">{label}</strong>
-        <div className="text-[#424a55] text-[0.92rem] leading-relaxed">{children}</div>
-      </div>
+    <div className="border-t border-ivory/25 py-4">
+      <h4 className="text-base text-marigold">{label}</h4>
+      <div>{children}</div>
     </div>
   )
 }
 
-const inputCls = 'w-full px-3.5 py-2.5 border border-gold/25 rounded text-sm text-gray-800 bg-[#f7f4ed] focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all'
-const labelCls = 'block text-[0.68rem] tracking-[2px] uppercase text-gray-500 font-semibold mb-1.5'
+function Person({ role, name, tel, phone, children }) {
+  return (
+    <div className="border-t border-ivory/25 py-4 flex items-center justify-between gap-4">
+      <div>
+        <p>{role}: {name}</p>
+        <a href={tel} className="inline-block py-1 text-[1.75rem] font-semibold whitespace-nowrap underline underline-offset-4 decoration-2 decoration-marigold hover:text-marigold transition-colors">
+          {phone}
+        </a>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+const inputCls = 'w-full px-3.5 py-2.5 border border-ink/50 rounded text-base text-ink bg-ivory placeholder:text-ink/70 focus:border-ink'
+const labelCls = 'block font-semibold mb-1'
 
 export default function Contact() {
-  const ref    = useRef(null)
-  const inView  = useInView(ref, { once: true, margin: '-80px' })
   const [result, setResult] = useState('')
 
   const onSubmit = async (event) => {
@@ -63,113 +68,66 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 bg-off-white" aria-labelledby="contactHeading">
+    <section id="contact" className="py-16 lg:py-28 bg-lawn text-ivory border-t border-ivory/20" aria-labelledby="contactHeading">
       <div className="section-shell">
 
-        <div className="text-center mb-14" ref={ref}>
-          <div className="flex items-center justify-center gap-4 mb-5" aria-hidden="true">
-            <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
-            <span className="text-gold text-xl">✦</span>
-            <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
-          </div>
-          <p className="section-kicker mb-4">Plan Your Date</p>
-          <motion.h2
-            id="contactHeading"
-            initial={{ opacity: 0, y: 28 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-dark text-4xl sm:text-5xl"
-          >
-            Start Your Booking Conversation
-          </motion.h2>
-          <p className="text-gray-600 text-sm mt-3">Tell us your date, guest count, and event type. We will guide everything else.</p>
+        <div className="mb-10">
+          <p lang="hi" className="text-marigold font-semibold text-xl leading-relaxed mb-1">अपनी तारीख़ के लिए कॉल या WhatsApp करें</p>
+          <h2 id="contactHeading" className="text-[2rem] sm:text-5xl leading-tight">
+            Check your date
+          </h2>
+          <p className="mt-3 text-lg">Call us, or send your date and type of function using the form.</p>
         </div>
 
-        <div className="grid md:grid-cols-[1fr_1.45fr] gap-12 lg:gap-16">
+        <div className="grid md:grid-cols-[1fr_1.3fr] gap-10 lg:gap-16 items-start">
 
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lux-panel rounded-2xl p-6 sm:p-8"
-          >
-            <h3 className="text-dark text-[1.45rem] mb-5 pb-3 border-b border-gold/25">Venue Details</h3>
+          <div>
+            <h3 className="text-2xl mb-4">Venue details</h3>
 
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/resources/owner.png"
-                  alt="Ram Singh — Owner"
-                  width={60} height={60}
-                  className="w-[60px] h-[60px] rounded-full object-cover border-2 border-gold flex-shrink-0"
-                />
-                <div>
-                  <strong className="block text-[0.68rem] tracking-[1.5px] uppercase text-gold-dark mb-0.5">Owner</strong>
-                  <span className="text-gray-800 font-medium text-sm block">Ram Singh</span>
-                  <a href="tel:+919651370469" className="text-gray-600 text-xs hover:text-gold-dark transition-colors">
-                    +91 96513 70469
-                  </a>
-                </div>
-              </div>
+            <Person role="Owner" name="Ram Singh" tel={OWNER_TEL} phone={OWNER_PHONE}>
+              <img
+                src="/resources/owner.webp"
+                alt="Ram Singh — Owner"
+                width={64} height={64}
+                loading="lazy"
+                className="w-16 h-16 rounded object-cover shrink-0"
+              />
+            </Person>
+            <Person role="Manager" name="Vishnu Kumar Verma" tel={MANAGER_TEL} phone={MANAGER_PHONE} />
 
-              <div className="flex items-center gap-3">
-                <div className="w-[60px] h-[60px] rounded-full bg-dark-mid border-2 border-gold flex-shrink-0 flex items-center justify-center">
-                  <span className="font-display text-gold text-xl font-semibold select-none">VK</span>
-                </div>
-                <div>
-                  <strong className="block text-[0.68rem] tracking-[1.5px] uppercase text-gold-dark mb-0.5">Manager</strong>
-                  <span className="text-gray-800 font-medium text-sm block">Vishnu Kumar Verma</span>
-                  <a href="tel:+916394710967" className="text-gray-600 text-xs hover:text-gold-dark transition-colors">
-                    +91 63947 10967
-                  </a>
-                </div>
-              </div>
-            </div>
+            <InfoRow label="Address">
+              Gaytri Nagar Colony, Chandmari Chauraha,<br />
+              Varanasi, Uttar Pradesh 221003<br />
+              Landmark: near KGF Restaurant, Ring Road
+            </InfoRow>
 
-            <InfoRow icon="W" label="WhatsApp">
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold-dark transition-colors">
-                Chat on WhatsApp
+            <InfoRow label="Email">
+              <a href={`mailto:${EMAIL}`} className="inline-block py-2 underline underline-offset-4 decoration-ivory/50 hover:text-marigold transition-colors">
+                {EMAIL}
               </a>
             </InfoRow>
 
-            <InfoRow icon="A" label="Address">
-              Near KGF Restaurant, Ring Road, Bada Lalpur, Chandmari,<br />
-              Airhe, Varanasi, Uttar Pradesh 221003
-            </InfoRow>
-
-            <InfoRow icon="E" label="Email">
-              <a href="mailto:info@theheavensbanquet.com" className="hover:text-gold-dark transition-colors">
-                info@theheavensbanquet.com
-              </a>
-            </InfoRow>
-
-            <InfoRow icon="T" label="Hours">
-              Open daily — 9:00 AM to 10:00 PM
+            <InfoRow label="Hours">
+              Open daily, 9:00 AM to 10:00 PM
             </InfoRow>
 
             <a
               href={WA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="inline-flex items-center gap-2.5 bg-[#25D366] text-white font-bold text-sm px-6 py-3 rounded mt-1 hover:bg-[#1ebe5a] hover:-translate-y-0.5 transition-all shadow-[0_4px_15px_rgba(37,211,102,0.28)]"
+              className="flex items-center justify-center gap-2.5 bg-whatsapp text-ink font-semibold text-lg px-6 py-3 rounded hover:bg-ivory transition-colors"
             >
               <WhatsAppIcon /> Chat on WhatsApp
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-7"
-          >
-            <div className="lux-panel rounded-2xl p-7 sm:p-8">
-              <h3 className="text-dark text-[1.25rem] mb-6">Send an Enquiry</h3>
-              <form onSubmit={onSubmit} noValidate>
+          <div className="flex flex-col gap-6">
+            <div className="bg-ivory text-ink rounded p-5 sm:p-8">
+              <h3 className="text-2xl mb-5">Send an enquiry</h3>
+              <form onSubmit={onSubmit}>
                 <input type="hidden" name="access_key" value="488a230e-ec44-4733-952f-db000c11f0e2" />
-                <input type="hidden" name="subject" value="New enquiry from The Heavens website" />
-                <input type="hidden" name="from_name" value="The Heavens Website" />
+                <input type="hidden" name="subject" value="New enquiry from The Heaven website" />
+                <input type="hidden" name="from_name" value="The Heaven Website" />
                 <input type="checkbox" name="botcheck" className="hidden" tabIndex="-1" autoComplete="off" />
 
                 <div className="grid sm:grid-cols-2 gap-4 mb-4">
@@ -179,17 +137,17 @@ export default function Contact() {
                   </div>
                   <div>
                     <label htmlFor="fphone" className={labelCls}>Phone</label>
-                    <input type="tel" id="fphone" name="phone" placeholder="+91 XXXXX XXXXX" className={inputCls} />
+                    <input type="tel" id="fphone" name="phone" placeholder="+91 XXXXX XXXXX" required className={inputCls} />
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <label htmlFor="femail" className={labelCls}>Email</label>
-                  <input type="email" id="femail" name="email" placeholder="your@email.com" required className={inputCls} />
+                  <label htmlFor="femail" className={labelCls}>Email (optional)</label>
+                  <input type="email" id="femail" name="email" placeholder="your@email.com" className={inputCls} />
                 </div>
 
                 <div className="mb-4">
-                  <label htmlFor="fevent" className={labelCls}>Event Type</label>
+                  <label htmlFor="fevent" className={labelCls}>Event type (optional)</label>
                   <select id="fevent" name="event_type" className={inputCls}>
                     <option value="">Select event type…</option>
                     <option>Wedding / Shaadi</option>
@@ -205,46 +163,52 @@ export default function Contact() {
                 </div>
 
                 <div className="mb-4">
-                  <label htmlFor="fdate" className={labelCls}>Preferred Date</label>
+                  <label htmlFor="fdate" className={labelCls}>Preferred date (optional)</label>
                   <input type="date" id="fdate" name="preferred_date" className={inputCls} />
                 </div>
 
                 <div className="mb-5">
-                  <label htmlFor="fmsg" className={labelCls}>Message</label>
+                  <label htmlFor="fmsg" className={labelCls}>Message (optional)</label>
                   <textarea
                     id="fmsg" name="message"
                     placeholder="Tell us about your event…"
                     rows={4}
-                    required
                     className={`${inputCls} resize-y min-h-[110px]`}
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-gold text-dark font-bold text-[0.8rem] tracking-[2.4px] uppercase py-3.5 rounded hover:bg-gold-light transition-colors shadow-[0_4px_20px_rgba(200,168,96,0.35)]"
+                  className="w-full bg-marigold text-ink font-semibold text-lg py-3 rounded hover:bg-ink hover:text-ivory transition-colors"
                 >
-                  Send Enquiry
+                  Send enquiry
                 </button>
 
-                <p className="mt-3 text-sm text-gray-500 min-h-5" aria-live="polite">
+                <p className="mt-3 min-h-6" aria-live="polite">
                   {result}
                 </p>
               </form>
             </div>
 
-            <div className="rounded-2xl overflow-hidden shadow-sm border border-gold/25" style={{ height: 300 }}>
+            <div>
               <iframe
-                src="https://maps.google.com/maps?q=9XPC%2B6P+Varanasi,+Uttar+Pradesh&output=embed&z=17"
+                src="https://maps.google.com/maps?q=25.385217,82.972107&output=embed&z=16"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="The Heavens Banquet Lawn — Varanasi"
-                className="w-full h-full border-0 block"
+                title="Map showing The Heaven Banquet Lawn, Chandmari Chauraha, Varanasi"
+                className="w-full h-[300px] border-0 rounded block"
               />
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=25.385217,82.972107"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-2 py-2.5 font-semibold underline underline-offset-4 decoration-2 decoration-marigold hover:text-marigold transition-colors"
+              >
+                Get directions
+              </a>
             </div>
-
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
