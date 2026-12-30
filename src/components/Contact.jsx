@@ -168,8 +168,8 @@ export default function Contact() {
               <h3 className="text-dark text-[1.25rem] mb-6">Send an Enquiry</h3>
               <form onSubmit={onSubmit} noValidate>
                 <input type="hidden" name="access_key" value="488a230e-ec44-4733-952f-db000c11f0e2" />
-                <input type="hidden" name="subject" value="New enquiry from The Heavens website" />
-                <input type="hidden" name="from_name" value="The Heavens Website" />
+                <input type="hidden" name="subject" value="New enquiry from The Heaven website" />
+                <input type="hidden" name="from_name" value="The Heaven Website" />
                 <input type="checkbox" name="botcheck" className="hidden" tabIndex="-1" autoComplete="off" />
 
                 <div className="grid sm:grid-cols-2 gap-4 mb-4">
@@ -239,7 +239,7 @@ export default function Contact() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="The Heavens Banquet Lawn — Varanasi"
+                title="The Heaven Banquet Lawn — Varanasi"
                 className="w-full h-full border-0 block"
               />
             </div>

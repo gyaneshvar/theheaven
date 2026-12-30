@@ -65,7 +65,7 @@ export default function Hero() {
             variants={item}
             className="text-white/80 text-base sm:text-lg max-w-xl mb-9 leading-relaxed"
           >
-            From grand weddings to intimate gatherings, The Heavens blends
+            From grand weddings to intimate gatherings, The Heaven blends
             tasteful design, smooth execution, and warm hospitality into events
             your families will remember for years.
           </motion.p>

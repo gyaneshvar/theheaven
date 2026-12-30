@@ -82,7 +82,7 @@ export default function Gallery() {
           >
             <img
               src={IMAGES[idx]}
-              alt={`The Heavens Banquet Lawn — photo ${idx + 1}`}
+              alt={`The Heaven Banquet Lawn — photo ${idx + 1}`}
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />

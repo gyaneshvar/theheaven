@@ -31,7 +31,7 @@ export default function About() {
   const inView  = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="about" className="bg-dark py-24 lg:py-28" aria-label="About The Heavens">
+    <section id="about" className="bg-dark py-24 lg:py-28" aria-label="About The Heaven">
       <div className="section-shell grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-start">
         <div ref={ref}>
           <p className="section-kicker mb-4 text-gold-light">About The Venue</p>
@@ -82,7 +82,7 @@ export default function About() {
             {STATS.map((s, i) => <StatItem key={s.label} {...s} index={i} />)}
           </div>
           <div className="mt-8 pt-6 border-t border-gold/25 text-sm text-[#3f4650]">
-            Located near Ring Road, The Heavens offers easy access, spacious
+            Located near Ring Road, The Heaven offers easy access, spacious
             parking, and event-ready infrastructure for a seamless guest
             experience.
           </div>

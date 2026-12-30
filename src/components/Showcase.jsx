@@ -42,7 +42,7 @@ function Picture({ scene, className }) {
 function Heading() {
   return (
     <>
-      <p className="section-kicker mb-3">Scenes From The Heavens</p>
+      <p className="section-kicker mb-3">Scenes From The Heaven</p>
       <h2 id="showcaseHeading" className="text-white text-4xl sm:text-5xl text-balance">Step Into The Setting</h2>
     </>
   )

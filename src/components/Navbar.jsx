@@ -31,15 +31,15 @@ export default function Navbar() {
       aria-label="Main navigation"
     >
       <div className="flex items-center justify-between w-full max-w-[1300px] mx-auto">
-        <a href="#home" className="flex items-center gap-3" aria-label="The Heavens Banquet Lawn home">
+        <a href="#home" className="flex items-center gap-3" aria-label="The Heaven Banquet Lawn home">
           <img
             src="/resources/logo.png"
-            alt="The Heavens logo"
+            alt="The Heaven logo"
             width={44} height={44}
             className="w-11 h-11 rounded-full border border-gold/50 p-0.5 object-contain"
           />
           <div className="flex flex-col leading-none gap-0.5">
-            <span className="font-display text-white text-[1.05rem] tracking-wide">The Heavens</span>
+            <span className="font-display text-white text-[1.05rem] tracking-wide">The Heaven</span>
             <span className="text-gold-light text-[0.58rem] tracking-[2.7px] uppercase">Banquet Lawn</span>
           </div>
         </a>

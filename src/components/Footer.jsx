@@ -22,12 +22,12 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <img
             src="/resources/logo.png"
-            alt="The Heavens Banquet Lawn"
+            alt="The Heaven Banquet Lawn"
             width={48} height={48}
             className="w-12 h-12 rounded-full border border-gold/55 p-0.5 object-contain"
           />
           <div className="text-left">
-            <div className="font-display text-white text-[1.15rem] leading-tight">The Heavens</div>
+            <div className="font-display text-white text-[1.15rem] leading-tight">The Heaven</div>
             <div className="text-gold text-[0.6rem] tracking-[2.8px] uppercase">Banquet Lawn</div>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function Footer() {
         <div className="w-full h-px bg-white/8" />
 
         <div className="text-white/30 text-[0.75rem] flex flex-wrap justify-center items-center gap-x-3 gap-y-1 leading-relaxed">
-          <span>© 2026 The Heavens Banquet Lawn. All rights reserved.</span>
+          <span>© 2026 The Heaven Banquet Lawn. All rights reserved.</span>
           <span aria-hidden="true">•</span>
           <span>
             Owner: Ram Singh &nbsp;|&nbsp;
