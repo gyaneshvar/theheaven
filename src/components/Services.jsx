@@ -1,77 +1,114 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-
 const EVENTS = [
-  { title: 'Weddings', desc: 'Wedding functions on the open lawn and in the indoor hall.' },
-  { title: 'Engagements', desc: 'Ring ceremony and sagai functions with both families.' },
-  { title: 'Birthdays', desc: 'Birthday parties for children and adults.' },
-  { title: 'Receptions', desc: 'Reception evenings with dinner for your guests.' },
-  { title: 'Sangeet and mehendi', desc: 'Pre-wedding functions with music and dance.' },
+  { title: 'Weddings', hindi: 'शादी', desc: 'Wedding functions on the open lawn and in the indoor hall.' },
+  { title: 'Engagements', hindi: 'सगाई', desc: 'Ring ceremony and sagai functions with both families.' },
+  { title: 'Receptions', hindi: 'रिसेप्शन', desc: 'Reception evenings with dinner for your guests.' },
+  { title: 'Sangeet and mehendi', hindi: 'संगीत और मेहंदी', desc: 'Pre-wedding functions with music and dance.' },
+  { title: 'Birthdays', hindi: 'जन्मदिन', desc: 'Birthday parties for children and adults.' },
   { title: 'Corporate events', desc: 'Meetings, conferences and office functions.' },
 ]
 
-const FACILITIES = [
-  { title: 'Open lawn', desc: 'An open-air lawn for ceremonies and dining.' },
-  { title: 'AC banquet hall', desc: 'An air-conditioned indoor hall.' },
-  { title: 'Catering', desc: 'Food for your function, with the menu decided with you.' },
-  { title: 'Parking', desc: 'Parking for your guests at the venue.' },
-  { title: 'Tent, lights and generator', desc: 'Arranged for your function at an extra charge.' },
-  { title: 'Flowers, stage and mandap', desc: 'Flower decoration, stage, mandap, gate and jaimala, arranged at an extra charge.' },
+const PHOTO_COLUMNS = [
+  {
+    span: 'md:col-span-7',
+    photos: [
+      {
+        src: '/resources/4.webp',
+        alt: 'Large trees wrapped and hung with warm string lights at night',
+        title: 'Tent, lights and generator',
+        desc: 'Arranged for your function at an extra charge.',
+        frame: 'aspect-4/3',
+      },
+      {
+        src: '/resources/5.webp',
+        alt: 'Long row of buffet counters under blue and cream drapes with chandeliers',
+        title: 'Catering',
+        desc: 'Food for your function, with the menu decided with you.',
+        frame: 'aspect-4/3',
+      },
+    ],
+  },
+  {
+    span: 'md:col-span-5',
+    photos: [
+      {
+        src: '/resources/11.webp',
+        alt: 'Rows of red chairs and two sofas set out on the grass at night',
+        title: 'Open lawn',
+        desc: 'An open-air lawn for ceremonies and dining.',
+        frame: 'aspect-3/4',
+      },
+      {
+        src: '/resources/6.webp',
+        alt: 'Entrance lined with white drapes, flower borders and chandeliers',
+        title: 'Gate and flower decoration',
+        desc: 'Arranged for your function at an extra charge.',
+        frame: 'aspect-735/652 max-w-[700px]',
+      },
+    ],
+  },
 ]
 
-function Card({ title, desc, index }) {
-  const ref    = useRef(null)
-  const inView  = useInView(ref, { once: true, margin: '-50px' })
+const MORE = [
+  { title: 'AC banquet hall', desc: 'An air-conditioned indoor hall.' },
+  { title: 'Parking', desc: 'Parking for your guests at the venue.' },
+  { title: 'Stage, mandap and jaimala', desc: 'Arranged for your function at an extra charge.' },
+]
 
+function Heading({ id, title, subtitle }) {
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 22 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: (index % 5) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="lux-panel rounded-2xl p-7 text-left shadow-sm hover:-translate-y-1.5 hover:shadow-md transition-all duration-300"
-    >
-      <h3 className="text-dark text-[1.2rem] mb-2">{title}</h3>
-      <p className="text-[#525a66] text-[0.92rem] leading-relaxed">{desc}</p>
-    </motion.div>
-  )
-}
-
-function Grid({ id, title, subtitle, items }) {
-  const ref    = useRef(null)
-  const inView  = useInView(ref, { once: true, margin: '-60px' })
-
-  return (
-    <div>
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 28 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="text-center mb-10"
-      >
-        <div className="flex items-center justify-center gap-4 mb-5" aria-hidden="true">
-          <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
-          <span className="text-gold text-xl">✦</span>
-          <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
-        </div>
-        <h2 id={id} className="text-dark text-4xl sm:text-5xl text-balance">{title}</h2>
-        <p className="text-gray-600 text-sm mt-3">{subtitle}</p>
-      </motion.div>
-
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-6">
-        {items.map((item, i) => <Card key={item.title} {...item} index={i} />)}
-      </div>
+    <div className="mb-8">
+      <h2 id={id} className="text-[2rem] sm:text-5xl leading-tight">{title}</h2>
+      <p className="mt-2 text-lg">{subtitle}</p>
     </div>
   )
 }
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 bg-cream" aria-labelledby="eventsHeading">
-      <div className="section-shell space-y-24">
-        <Grid id="eventsHeading" title="Functions we host" subtitle="Weddings, family functions and office events" items={EVENTS} />
-        <Grid id="facilitiesHeading" title="Facilities" subtitle="What is at the venue and what we can arrange" items={FACILITIES} />
+    <section id="services" className="py-16 lg:py-28 bg-ivory" aria-labelledby="eventsHeading">
+      <div className="section-shell space-y-20 lg:space-y-28">
+        <div>
+          <Heading id="eventsHeading" title="Functions we host" subtitle="Weddings, family functions and office events" />
+          <ul className="grid md:grid-cols-2 md:gap-x-16 border-t border-ink/20" role="list">
+            {EVENTS.map(({ title, hindi, desc }) => (
+              <li key={title} className="border-b border-ink/20 py-3.5">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <h3 className="text-xl sm:text-2xl">{title}</h3>
+                  {hindi && <span lang="hi" className="text-xl text-sindoor font-semibold leading-relaxed">{hindi}</span>}
+                </div>
+                <p className="text-ink/80">{desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <Heading id="facilitiesHeading" title="Facilities" subtitle="What is at the venue and what we can arrange" />
+          <div className="grid md:grid-cols-12 gap-8 md:gap-6 items-start">
+            {PHOTO_COLUMNS.map(({ span, photos }) => (
+              <div key={span} className={`${span} space-y-8`}>
+                {photos.map(({ src, alt, title, desc, frame }) => (
+                  <figure key={src}>
+                    <img src={src} alt={alt} loading="lazy" decoding="async" className={`w-full object-cover rounded ${frame}`} />
+                    <figcaption className="mt-3">
+                      <h3 className="text-xl">{title}</h3>
+                      <p>{desc}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <ul className="grid md:grid-cols-3 md:gap-x-6 mt-12 border-t border-ink/20" role="list">
+            {MORE.map(({ title, desc }) => (
+              <li key={title} className="py-4 border-b border-ink/20">
+                <h3 className="text-xl">{title}</h3>
+                <p>{desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

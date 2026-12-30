@@ -48,20 +48,15 @@ export default function Gallery() {
   }
 
   return (
-    <section id="gallery" className="py-24 bg-off-white" aria-labelledby="galleryHeading">
+    <section id="gallery" className="py-16 lg:py-28 bg-lawn text-ivory" aria-labelledby="galleryHeading">
 
-      <div className="section-shell mb-11 text-center">
-        <div className="flex items-center justify-center gap-4 mb-5" aria-hidden="true">
-          <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
-          <span className="text-gold text-xl">✦</span>
-          <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
-        </div>
-        <h2 id="galleryHeading" className="text-dark text-4xl sm:text-5xl text-balance">Photos</h2>
-        <p className="text-gray-600 text-sm mt-3">Swipe or use the arrows to see more</p>
+      <div className="section-shell mb-8">
+        <h2 id="galleryHeading" className="text-[2rem] sm:text-5xl leading-tight">Photos</h2>
+        <p className="mt-2 text-lg">Swipe or use the arrows to see more</p>
       </div>
 
       <div
-        className="relative w-full overflow-hidden bg-dark border-y border-gold/20"
+        className="relative w-full overflow-hidden bg-night"
         style={{ height: 'clamp(290px, 58vw, 620px)' }}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
@@ -84,21 +79,20 @@ export default function Gallery() {
               alt={`The Heaven Banquet Lawn — photo ${idx + 1}`}
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />
           </motion.div>
         </AnimatePresence>
 
         <button
           onClick={prev}
           aria-label="Previous image"
-          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/35 border border-gold/50 text-white flex items-center justify-center hover:bg-gold/65 active:scale-95 transition-all backdrop-blur-sm text-base sm:text-lg"
+          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded bg-night text-ivory border border-ivory/40 flex items-center justify-center hover:bg-marigold hover:text-ink transition-colors text-lg"
         >
           &#10094;
         </button>
         <button
           onClick={next}
           aria-label="Next image"
-          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/35 border border-gold/50 text-white flex items-center justify-center hover:bg-gold/65 active:scale-95 transition-all backdrop-blur-sm text-base sm:text-lg"
+          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded bg-night text-ivory border border-ivory/40 flex items-center justify-center hover:bg-marigold hover:text-ink transition-colors text-lg"
         >
           &#10095;
         </button>
@@ -106,7 +100,7 @@ export default function Gallery() {
 
       <div className="section-shell">
         <div
-          className="flex justify-center gap-2 pt-4"
+          className="flex justify-center pt-3"
           role="tablist"
           aria-label="Gallery navigation dots"
         >
@@ -117,19 +111,16 @@ export default function Gallery() {
               aria-label={`Go to image ${i + 1}`}
               role="tab"
               aria-selected={i === idx}
-              className={`rounded-full border-none cursor-pointer transition-all duration-300 ${
-                i === idx
-                  ? 'w-4 h-2.5 bg-gold'
-                  : 'w-2.5 h-2.5 bg-gold-light opacity-40 hover:opacity-70'
-              }`}
-            />
+              className="group w-6 h-8 px-0.5 cursor-pointer"
+            >
+              <span className={`block h-1 transition-colors ${i === idx ? 'bg-marigold' : 'bg-ivory/50 group-hover:bg-ivory/80'}`} />
+            </button>
           ))}
         </div>
-        <p className="text-center text-gray-400 text-xs tracking-wide mt-2" aria-live="polite">
+        <p className="text-center text-sm text-ivory/85" aria-live="polite">
           {idx + 1} / {IMAGES.length}
         </p>
       </div>
     </section>
   )
 }
-

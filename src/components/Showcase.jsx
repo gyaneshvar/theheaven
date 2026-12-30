@@ -37,14 +37,14 @@ function Picture({ scene, className }) {
 }
 
 function Heading() {
-  return <h2 id="showcaseHeading" className="text-white text-4xl sm:text-5xl text-balance">From recent functions</h2>
+  return <h2 id="showcaseHeading" className="text-ivory text-[2rem] sm:text-5xl leading-tight">From recent functions</h2>
 }
 
 function CaptionText({ scene }) {
   return (
     <>
-      <h3 className="text-white text-3xl sm:text-4xl mb-2">{scene.title}</h3>
-      <p className="text-white/80 text-sm sm:text-base leading-relaxed">{scene.text}</p>
+      <h3 className="text-ivory text-[1.75rem] sm:text-4xl leading-tight mb-2">{scene.title}</h3>
+      <p className="text-ivory/90 text-base sm:text-lg leading-normal">{scene.text}</p>
     </>
   )
 }
@@ -91,7 +91,7 @@ function ScrollShowcase() {
   const startScale = Math.max(startH / imgH, startW / imgW)
 
   const inset = (gap) => [
-    `inset(${startTop + gap}px ${startSide + gap}px ${h - startTop - startH + gap}px ${startSide + gap}px round 16px)`,
+    `inset(${startTop + gap}px ${startSide + gap}px ${h - startTop - startH + gap}px ${startSide + gap}px round 4px)`,
     `inset(${endTop}px 0px ${h - endTop - endH}px 0px round 0px)`,
   ]
   const frameClip = useTransform(p, [0.04, 0.26], inset(0))
@@ -114,12 +114,12 @@ function ScrollShowcase() {
   const domeScale = useTransform(p, [0.69, 1], [1, 1.05])
 
   return (
-    <section ref={sectionRef} id="showcase" className="relative h-[350vh] bg-dark" aria-labelledby="showcaseHeading">
+    <section ref={sectionRef} id="showcase" className="relative h-[350vh] bg-night" aria-labelledby="showcaseHeading">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div ref={areaRef} className="absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: NAV_HEIGHT }}>
-          <motion.div style={{ clipPath: frameClip }} className="absolute inset-0 bg-gold/70" />
+          <motion.div style={{ clipPath: frameClip }} className="absolute inset-0 bg-marigold" />
 
-          <motion.div style={{ clipPath: stageClip }} className="absolute inset-0 bg-dark">
+          <motion.div style={{ clipPath: stageClip }} className="absolute inset-0 bg-night">
             <motion.div
               className="absolute"
               style={{ width: imgW, height: imgH, left: (w - imgW) / 2, top: endTop + (endH - imgH) / 2, y: stageY, scale: stageScale }}
@@ -128,7 +128,7 @@ function ScrollShowcase() {
             </motion.div>
           </motion.div>
 
-          <motion.div style={{ clipPath: mandapClip }} className="absolute inset-0 bg-dark">
+          <motion.div style={{ clipPath: mandapClip }} className="absolute inset-0 bg-night">
             <div className="overflow-hidden" style={{ height: boxH }}>
               <motion.div style={{ scale: mandapScale }} className="h-full origin-top">
                 <Picture scene={SCENES[1]} className="w-full h-full object-cover object-[center_8%]" />
@@ -136,7 +136,7 @@ function ScrollShowcase() {
             </div>
           </motion.div>
 
-          <motion.div style={{ clipPath: domeClip }} className="absolute inset-0 bg-dark">
+          <motion.div style={{ clipPath: domeClip }} className="absolute inset-0 bg-night">
             <div className="overflow-hidden" style={{ height: boxH }}>
               <motion.div style={{ scale: domeScale }} className="h-full origin-top">
                 <Picture scene={SCENES[2]} className="w-full h-full object-cover object-[center_10%] portrait:object-[center_65%]" />
@@ -146,10 +146,10 @@ function ScrollShowcase() {
 
           <motion.div
             style={{ opacity: useTransform(p, [0.2, 0.28], [0, 1]) }}
-            className="absolute left-0 bottom-0 h-3/5 w-full landscape:w-3/4 bg-[radial-gradient(100%_100%_at_0%_100%,rgba(17,20,24,0.94),rgba(17,20,24,0.72)_45%,transparent)] pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-night/95 via-night/70 via-40% to-night/0 pointer-events-none"
           />
 
-          <motion.div style={{ opacity: headingOpacity, y: headingY }} className="absolute inset-x-0 top-6 sm:top-10 section-shell text-center">
+          <motion.div style={{ opacity: headingOpacity, y: headingY }} className="absolute inset-x-0 top-6 sm:top-10 section-shell">
             <Heading />
           </motion.div>
 
@@ -164,15 +164,15 @@ function ScrollShowcase() {
 
 function StaticShowcase() {
   return (
-    <section id="showcase" className="bg-dark py-24" aria-labelledby="showcaseHeading">
+    <section id="showcase" className="bg-night py-16 lg:py-28" aria-labelledby="showcaseHeading">
       <div className="section-shell">
-        <div className="text-center mb-11">
+        <div className="max-w-4xl mx-auto mb-8">
           <Heading />
         </div>
         <div className="max-w-4xl mx-auto space-y-14">
           {SCENES.map((scene) => (
             <figure key={scene.src}>
-              <Picture scene={scene} className="w-full h-auto rounded-2xl border border-gold/40" />
+              <Picture scene={scene} className="w-full h-auto rounded" />
               <figcaption className="mt-5">
                 <CaptionText scene={scene} />
               </figcaption>
