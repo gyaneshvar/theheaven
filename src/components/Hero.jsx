@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { OWNER_TEL, WA_URL } from '../contact.js'
 
 const container = {
   hidden: {},
@@ -39,20 +40,17 @@ export default function Hero() {
         <div>
           <motion.span
             variants={item}
-            className="inline-block text-gold-light text-[0.7rem] tracking-[5px] uppercase font-semibold mb-5"
+            lang="hi"
+            className="inline-block text-gold-light text-base font-semibold mb-4"
           >
-            Varanasi's Signature Venue
+            शादी · सगाई · रिसेप्शन · संगीत
           </motion.span>
 
           <motion.h1
             variants={item}
-            className="text-white text-balance text-5xl sm:text-6xl lg:text-7xl drop-shadow-2xl leading-[1.02]"
+            className="text-white text-balance text-4xl sm:text-5xl lg:text-6xl drop-shadow-2xl leading-[1.08]"
           >
-            Celebrations That Feel
-            <br />
-            Cinematic, Personal,
-            <br />
-            and Timeless.
+            Wedding lawn and banquet hall on Ring Road, Varanasi
           </motion.h1>
 
           <motion.div variants={item} className="flex items-center gap-3 my-7">
@@ -65,23 +63,28 @@ export default function Hero() {
             variants={item}
             className="text-white/80 text-base sm:text-lg max-w-xl mb-9 leading-relaxed"
           >
-            From grand weddings to intimate gatherings, The Heaven blends
-            tasteful design, smooth execution, and warm hospitality into events
-            your families will remember for years.
+            An open lawn and an indoor hall at Chandmari Chauraha, near KGF
+            Restaurant, for weddings, engagements, receptions, sangeet and
+            family functions.
           </motion.p>
 
-          <motion.div variants={item} className="flex gap-4 flex-wrap">
+          <motion.div variants={item} className="flex gap-4 flex-wrap items-center">
             <a
-              href="#gallery"
-              className="bg-gold text-dark font-bold text-[0.78rem] tracking-[2.5px] uppercase px-8 py-3.5 rounded hover:bg-gold-light hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_20px_rgba(200,168,96,0.45)]"
+              href={OWNER_TEL}
+              className="bg-gold text-dark font-bold text-[0.78rem] tracking-[2.5px] uppercase px-8 py-3.5 rounded hover:bg-gold-light hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_20px_rgba(200,168,96,0.45)] whitespace-nowrap"
             >
-              View Gallery
+              Call 96513 70469
             </a>
             <a
-              href="#contact"
+              href={WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-white border border-white/50 font-bold text-[0.78rem] tracking-[2.5px] uppercase px-8 py-3.5 rounded hover:border-gold hover:text-gold-light hover:-translate-y-0.5 transition-all duration-300"
             >
-              Book Consultation
+              WhatsApp us
+            </a>
+            <a href="#gallery" className="text-white/80 text-sm underline underline-offset-4 py-2 hover:text-gold-light transition-colors">
+              View Gallery
             </a>
           </motion.div>
         </div>
@@ -90,22 +93,23 @@ export default function Hero() {
           variants={item}
           className="lux-panel rounded-2xl p-6 sm:p-7 text-dark max-w-[420px] w-full justify-self-center lg:justify-self-end"
         >
-          <p className="section-kicker mb-3">Why Families Choose Us</p>
           <h2 className="text-2xl sm:text-[1.9rem] mb-4 leading-tight">
-            Elegant spaces with event support that actually delivers.
+            What we can arrange
           </h2>
           <ul className="space-y-3.5 text-[0.95rem] text-[#38404a]">
-            <li>500+ guest capacity with indoor and lawn flexibility</li>
-            <li>Custom decor and menu planning for your style</li>
-            <li>Prime Ring Road location with convenient parking</li>
+            <li>Tent, lights and generator</li>
+            <li>Flower decoration</li>
+            <li>Stage and mandap</li>
+            <li>Gate and jaimala</li>
           </ul>
+          <p className="mt-4 text-sm text-[#525a66]">These are charged separately.</p>
         </motion.div>
       </motion.div>
 
       <motion.div
         animate={{ y: [0, 7, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="hidden lg:block absolute bottom-8 left-1/2 -translate-x-1/2"
         aria-hidden="true"
       >
         <div className="w-5 h-5 border-r-2 border-b-2 border-gold rotate-45" />

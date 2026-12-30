@@ -5,7 +5,7 @@ const IMAGES = [
   '/resources/stage.webp',
   '/resources/mandap-wide.webp',
   '/resources/dome-wide.webp',
-  ...Array.from({ length: 11 }, (_, i) => `/resources/${i + 1}.webp`),
+  ...[1, 2, 3, 4, 5, 6, 7, 9, 10, 11].map(n => `/resources/${n}.webp`),
 ]
 const AUTOPLAY_MS = 4000
 const SWIPE_THRESHOLD = 50
@@ -56,9 +56,8 @@ export default function Gallery() {
           <span className="text-gold text-xl">✦</span>
           <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
         </div>
-        <p className="section-kicker mb-4">Visual Experience</p>
-        <h2 id="galleryHeading" className="text-dark text-4xl sm:text-5xl text-balance">A Venue That Looks As Grand As It Feels</h2>
-        <p className="text-gray-600 text-sm mt-3">Swipe or use controls to explore our spaces</p>
+        <h2 id="galleryHeading" className="text-dark text-4xl sm:text-5xl text-balance">Photos</h2>
+        <p className="text-gray-600 text-sm mt-3">Swipe or use the arrows to see more</p>
       </div>
 
       <div

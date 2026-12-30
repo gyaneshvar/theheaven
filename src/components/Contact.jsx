@@ -1,9 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-
-const WA_NUM = '919651370469'
-const WA_MSG = encodeURIComponent('Hello, I would like to enquire about booking the venue.')
-const WA_URL = `https://wa.me/${WA_NUM}?text=${WA_MSG}`
+import { OWNER_TEL, OWNER_PHONE, MANAGER_TEL, MANAGER_PHONE, EMAIL, WA_URL } from '../contact.js'
 
 function WhatsAppIcon() {
   return (
@@ -63,7 +60,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 bg-off-white" aria-labelledby="contactHeading">
+    <section id="contact" className="py-24 bg-off-white overflow-x-clip" aria-labelledby="contactHeading">
       <div className="section-shell">
 
         <div className="text-center mb-14" ref={ref}>
@@ -72,7 +69,7 @@ export default function Contact() {
             <span className="text-gold text-xl">✦</span>
             <div className="flex-1 max-w-[80px] h-px bg-gold/50" />
           </div>
-          <p className="section-kicker mb-4">Plan Your Date</p>
+          <p lang="hi" className="text-gold-dark font-semibold mb-3">अपनी तारीख़ के लिए कॉल या WhatsApp करें</p>
           <motion.h2
             id="contactHeading"
             initial={{ opacity: 0, y: 28 }}
@@ -80,9 +77,9 @@ export default function Contact() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="text-dark text-4xl sm:text-5xl"
           >
-            Start Your Booking Conversation
+            Check your date
           </motion.h2>
-          <p className="text-gray-600 text-sm mt-3">Tell us your date, guest count, and event type. We will guide everything else.</p>
+          <p className="text-gray-600 text-sm mt-3">Call us, or send your date and type of function using the form.</p>
         </div>
 
         <div className="grid md:grid-cols-[1fr_1.45fr] gap-12 lg:gap-16">
@@ -95,7 +92,7 @@ export default function Contact() {
           >
             <h3 className="text-dark text-[1.45rem] mb-5 pb-3 border-b border-gold/25">Venue Details</h3>
 
-            <div className="grid grid-cols-2 gap-4 mb-6">
+            <div className="grid gap-4 mb-6">
               <div className="flex items-center gap-3">
                 <img
                   src="/resources/owner.png"
@@ -106,8 +103,8 @@ export default function Contact() {
                 <div>
                   <strong className="block text-[0.68rem] tracking-[1.5px] uppercase text-gold-dark mb-0.5">Owner</strong>
                   <span className="text-gray-800 font-medium text-sm block">Ram Singh</span>
-                  <a href="tel:+919651370469" className="text-gray-600 text-xs hover:text-gold-dark transition-colors">
-                    +91 96513 70469
+                  <a href={OWNER_TEL} className="text-gray-600 text-sm whitespace-nowrap inline-block py-1 underline underline-offset-4 decoration-gold/50 hover:text-gold-dark transition-colors">
+                    {OWNER_PHONE}
                   </a>
                 </div>
               </div>
@@ -119,8 +116,8 @@ export default function Contact() {
                 <div>
                   <strong className="block text-[0.68rem] tracking-[1.5px] uppercase text-gold-dark mb-0.5">Manager</strong>
                   <span className="text-gray-800 font-medium text-sm block">Vishnu Kumar Verma</span>
-                  <a href="tel:+916394710967" className="text-gray-600 text-xs hover:text-gold-dark transition-colors">
-                    +91 63947 10967
+                  <a href={MANAGER_TEL} className="text-gray-600 text-sm whitespace-nowrap inline-block py-1 underline underline-offset-4 decoration-gold/50 hover:text-gold-dark transition-colors">
+                    {MANAGER_PHONE}
                   </a>
                 </div>
               </div>
@@ -133,13 +130,14 @@ export default function Contact() {
             </InfoRow>
 
             <InfoRow icon="A" label="Address">
-              Near KGF Restaurant, Ring Road, Bada Lalpur, Chandmari,<br />
-              Airhe, Varanasi, Uttar Pradesh 221003
+              Gaytri Nagar Colony, Chandmari Chauraha,<br />
+              Varanasi, Uttar Pradesh 221003<br />
+              Landmark: near KGF Restaurant, Ring Road
             </InfoRow>
 
             <InfoRow icon="E" label="Email">
-              <a href="mailto:info@theheavensbanquet.com" className="hover:text-gold-dark transition-colors">
-                info@theheavensbanquet.com
+              <a href={`mailto:${EMAIL}`} className="hover:text-gold-dark transition-colors">
+                {EMAIL}
               </a>
             </InfoRow>
 
@@ -166,7 +164,7 @@ export default function Contact() {
           >
             <div className="lux-panel rounded-2xl p-7 sm:p-8">
               <h3 className="text-dark text-[1.25rem] mb-6">Send an Enquiry</h3>
-              <form onSubmit={onSubmit} noValidate>
+              <form onSubmit={onSubmit}>
                 <input type="hidden" name="access_key" value="488a230e-ec44-4733-952f-db000c11f0e2" />
                 <input type="hidden" name="subject" value="New enquiry from The Heaven website" />
                 <input type="hidden" name="from_name" value="The Heaven Website" />
@@ -179,17 +177,17 @@ export default function Contact() {
                   </div>
                   <div>
                     <label htmlFor="fphone" className={labelCls}>Phone</label>
-                    <input type="tel" id="fphone" name="phone" placeholder="+91 XXXXX XXXXX" className={inputCls} />
+                    <input type="tel" id="fphone" name="phone" placeholder="+91 XXXXX XXXXX" required className={inputCls} />
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <label htmlFor="femail" className={labelCls}>Email</label>
-                  <input type="email" id="femail" name="email" placeholder="your@email.com" required className={inputCls} />
+                  <label htmlFor="femail" className={labelCls}>Email (optional)</label>
+                  <input type="email" id="femail" name="email" placeholder="your@email.com" className={inputCls} />
                 </div>
 
                 <div className="mb-4">
-                  <label htmlFor="fevent" className={labelCls}>Event Type</label>
+                  <label htmlFor="fevent" className={labelCls}>Event Type (optional)</label>
                   <select id="fevent" name="event_type" className={inputCls}>
                     <option value="">Select event type…</option>
                     <option>Wedding / Shaadi</option>
@@ -205,17 +203,16 @@ export default function Contact() {
                 </div>
 
                 <div className="mb-4">
-                  <label htmlFor="fdate" className={labelCls}>Preferred Date</label>
+                  <label htmlFor="fdate" className={labelCls}>Preferred Date (optional)</label>
                   <input type="date" id="fdate" name="preferred_date" className={inputCls} />
                 </div>
 
                 <div className="mb-5">
-                  <label htmlFor="fmsg" className={labelCls}>Message</label>
+                  <label htmlFor="fmsg" className={labelCls}>Message (optional)</label>
                   <textarea
                     id="fmsg" name="message"
                     placeholder="Tell us about your event…"
                     rows={4}
-                    required
                     className={`${inputCls} resize-y min-h-[110px]`}
                   />
                 </div>

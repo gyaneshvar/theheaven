@@ -6,6 +6,7 @@ import Gallery from './components/Gallery.jsx'
 import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import ContactBar from './components/ContactBar.jsx'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ContactBar />
     </>
   )
 }

@@ -5,24 +5,21 @@ const SCENES = [
   {
     src: '/resources/stage.webp',
     alt: 'Ivory carved wedding stage with white flowers, a gilded sofa and red-carpeted steps',
-    kicker: '01 · The Stage',
-    title: 'Framed in Ivory',
+    title: 'The stage',
     text: 'A carved ivory backdrop with white flowers, a gilded sofa at the centre and red-carpeted steps leading up.',
   },
   {
     src: '/resources/mandap.webp',
     wide: '/resources/mandap-wide.webp',
     alt: 'Indoor mandap with carved white pillars, cream drapes and a floral canopy',
-    kicker: '02 · The Mandap',
-    title: 'Beneath the Blooms',
+    title: 'The mandap',
     text: 'Carved white pillars, cream drapes and a canopy of white and yellow flowers.',
   },
   {
     src: '/resources/dome.webp',
     wide: '/resources/dome-wide.webp',
     alt: 'Dome of fairy lights over tables and chairs on the lawn at night',
-    kicker: '03 · The Dome',
-    title: 'A Sphere of Light',
+    title: 'The light dome',
     text: 'Fairy lights and draped fabric arch over tables and chairs on the lawn after dark.',
   },
 ]
@@ -40,18 +37,12 @@ function Picture({ scene, className }) {
 }
 
 function Heading() {
-  return (
-    <>
-      <p className="section-kicker mb-3">Scenes From The Heaven</p>
-      <h2 id="showcaseHeading" className="text-white text-4xl sm:text-5xl text-balance">Step Into The Setting</h2>
-    </>
-  )
+  return <h2 id="showcaseHeading" className="text-white text-4xl sm:text-5xl text-balance">From recent functions</h2>
 }
 
 function CaptionText({ scene }) {
   return (
     <>
-      <p className="section-kicker mb-2 text-gold-light!">{scene.kicker}</p>
       <h3 className="text-white text-3xl sm:text-4xl mb-2">{scene.title}</h3>
       <p className="text-white/80 text-sm sm:text-base leading-relaxed">{scene.text}</p>
     </>
@@ -63,7 +54,7 @@ function Caption({ scene, progress, range, values }) {
   const y = useTransform(opacity, [0, 1], [18, 0])
 
   return (
-    <motion.div style={{ opacity, y }} className="absolute left-5 sm:left-10 right-5 bottom-8 sm:bottom-10 max-w-md">
+    <motion.div style={{ opacity, y }} className="absolute left-5 sm:left-10 right-5 bottom-[calc(6rem+env(safe-area-inset-bottom))] md:bottom-10 max-w-md">
       <CaptionText scene={scene} />
     </motion.div>
   )

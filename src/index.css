@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Mukta:wght@400;600&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -25,6 +25,12 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 5rem;
+    }
+  }
+
   body {
     font-family: var(--font-body);
     background:
@@ -34,6 +40,10 @@
     color: #30353c;
     overflow-x: hidden;
     line-height: 1.7;
+  }
+
+  :lang(hi) {
+    font-family: 'Mukta', sans-serif;
   }
 
   img {
@@ -70,14 +80,6 @@
     max-width: 1300px;
     margin-inline: auto;
     padding-inline: 1.25rem;
-  }
-
-  .section-kicker {
-    text-transform: uppercase;
-    letter-spacing: 0.32em;
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: var(--color-gold-dark);
   }
 
   .text-balance {
