@@ -1,7 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const IMAGES = Array.from({ length: 11 }, (_, i) => `/resources/${i + 1}.webp`)
+const IMAGES = [
+  '/resources/stage.webp',
+  '/resources/mandap-wide.webp',
+  '/resources/dome-wide.webp',
+  ...Array.from({ length: 11 }, (_, i) => `/resources/${i + 1}.webp`),
+]
 const AUTOPLAY_MS = 4000
 const SWIPE_THRESHOLD = 50
 
